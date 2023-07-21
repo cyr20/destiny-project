@@ -1,0 +1,61 @@
+@use "./colors" as *;
+
+$default-size: 10px;
+
+$colors: (
+  "light": $clr-light,
+  "accent": $clr-accent,
+  "light-1": $clr-light-1,
+  "dark": $clr-dark,
+  "body": $clr-body,
+);
+
+$break-sm: 520px;
+$break-md: 780px;
+$break-lg: 1040px;
+$break-xl: 1320px;
+
+@each $key, $val in $colors {
+  .text {
+    &-#{$key} {
+      color: $val;
+    }
+  }
+
+  .bg {
+    &-#{$key} {
+      background-color: $val;
+    }
+  }
+}
+
+$displays: (
+  "grid": grid,
+  "flex": flex,
+  "block": block,
+);
+
+@each $key, $val in $displays {
+  .#{$key} {
+    display: $val;
+  }
+}
+
+@for $i from 1 through 25 {
+  .gap-#{$i} {
+    grid-gap: $i + rem;
+  }
+
+  .mb-#{$i} {
+    margin-bottom: $i + rem;
+  }
+
+  .py-#{$i} {
+    padding-top: $i + rem;
+    padding-bottom: $i + rem;
+  }
+
+  .grid-cols-#{$i} {
+    grid-template-columns: repeat($i, 1fr);
+  }
+}

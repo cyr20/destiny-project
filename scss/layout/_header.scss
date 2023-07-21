@@ -1,0 +1,34 @@
+@use "../abstract" as *;
+
+.header {
+  &__wrap {
+    a {
+      font-size: 1.5rem;
+      img {
+        @include imgFit(100%, 3.5rem);
+      }
+    }
+    @include flexItem(space-between, center);
+    @include mediaQuery {
+      flex-direction: column;
+    }
+    nav {
+      ul {
+        li {
+          a {
+            color: #606060;
+            transition: color 0.5s;
+            letter-spacing: 0.5px;
+            font-size: 1.3rem;
+            font-family: Poppins;
+            font-weight: 500;
+          }
+        }
+      }
+      @include mediaQuery {
+        order: 2;
+        margin-bottom: 1rem;
+      }
+    }
+  }
+}

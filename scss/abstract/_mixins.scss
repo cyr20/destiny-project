@@ -1,0 +1,30 @@
+@use "utilities" as *;
+
+@mixin flexItem($content: flex-start, $items: flex-start) {
+  display: flex;
+  justify-content: $content;
+  align-items: $items;
+}
+
+@mixin mediaQuery($breakpoint: $break-sm) {
+  @media screen and (max-width: $breakpoint) {
+    @content;
+  }
+}
+@mixin imgFit($width: 1rem, $height: 1rem) {
+  width: $width;
+  height: $height;
+  object-fit: cover;
+}
+
+@mixin gridLayout($template, $gap) {
+  display: grid;
+  grid-template-columns: $template;
+  gap: $gap;
+}
+
+@mixin bgCover($path, $position) {
+  background-image: url($path);
+  background-size: cover;
+  background-position: $position;
+}

@@ -1,0 +1,26 @@
+@use "../abstract/" as *;
+
+.btn {
+  padding: 0.7rem 1.8rem;
+  transition: 200ms;
+  display: inline-block;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  &--outline {
+    background-color: $clr-accent;
+    border: 2px solid $clr-accent;
+    color: $clr-light;
+    &:hover {
+      color: $clr-accent;
+      background-color: transparent;
+    }
+  }
+
+  &--still {
+    background-color: $clr-accent;
+    border: 2px solid $clr-accent;
+    color: $clr-light;
+    border-radius: 0.5rem;
+  }
+}
